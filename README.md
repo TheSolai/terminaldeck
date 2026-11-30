@@ -10,9 +10,8 @@ no Xcode required.
 │ INSTALLED (73) │ ● Claude Code    v2.1.278 │ ✓ Memory hooks loaded... │
 │ All Tools      │ ● codex         v0.154.0 │ Type, Ctrl-C interrupt,  │
 │ AI Coding  16  │ ● openclaw      2026.6.35│ Ctrl-D exit.             │
-│ OpenClaw    5  │ ● ollama        v0.34.2  │                         │
-│ Local LLMs  6  │ ● ...                    │                         │
-│ Your AI     8  │                         │                         │
+│ Local LLMs  6  │ ● ollama        v0.34.2  │                         │
+│ Your AI     8  │ ● ...                    │                         │
 │ Productivity 16│                         │                         │
 │ Dev / Build  22│                         │                         │
 │ ── Discover ── │                         │                         │
@@ -22,23 +21,58 @@ no Xcode required.
 └────────────────┴─────────────────────────┴─────────────────────────┘
 ```
 
-## Run it
+---
+
+## Get it
+
+**£5** — the built app, in one download:
+
+**[amrree.gumroad.com/l/terminaldeck](https://amrree.gumroad.com/l/terminaldeck)**
 
 ```bash
-~/Projects/TerminalDeck/run.sh
+unzip TerminalDeck-1.0.0-macos-arm64.zip
+open TerminalDeck.app
 ```
 
-Or directly:
+No Python, no PySide6, no virtualenv — the bundle is self-contained.
+
+The source is **MIT licensed and free on GitHub**. Paying £5 buys the built
+app, the download, and an email address when it breaks — not access to the
+code. If you would rather build it yourself, the next section is how.
+
+---
+
+## Run it from source
 
 ```bash
-cd ~/Projects/TerminalDeck
+git clone https://github.com/TheSolAI/terminaldeck
+cd terminaldeck
+python3 -m venv .venv
+.venv/bin/pip install -e .
 .venv/bin/python run.py
 ```
 
+Or, once the virtualenv is set up:
+
+```bash
+./run.sh
+```
+
+## Build the app bundle
+
+```bash
+.venv/bin/pip install pyinstaller
+.venv/bin/pyinstaller TerminalDeck.spec
+# → dist/TerminalDeck.app
+```
+
+The spec locates its data files relative to itself, so it builds the same way
+on any machine.
+
 ## Features
 
-- **Two-pane sidebar**: installed tools + a Discover section with 10 installable-tool categories
-- **156 tools total**: 73 installed (auto-detected) + 83 popular CLIs (click to install)
+- **Two-pane sidebar**: installed tools + a Discover section with installable-tool categories
+- **150+ tools**: the ones you have (auto-detected) plus popular CLIs you might want (click to install)
 - **Search bar** with instant filter
 - **"Available only"** toggle to hide missing/broken tools
 - **Click a tool**:
@@ -49,28 +83,28 @@ cd ~/Projects/TerminalDeck
 - **Real PTY** — Ctrl-C interrupts, Ctrl-D exits, arrows/line-editing work
 - **Cmd-R** re-detects versions
 - **Cmd-K** clears the terminal
-- **Detection**: 156 tools in ~7s, parallel, with hard timeouts (no UI freeze)
+- **Detection**: the whole registry in seconds, parallel, with hard timeouts (no UI freeze)
 
 ## Layout
 
 ```
 terminaldeck/
 ├── __init__.py        # version
-├── tools.py           # registry (156 tools) + version detection
+├── tools.py           # registry + version detection
 ├── terminal.py        # PTYReader + TerminalPane (ANSI + Qt widget)
 └── main.py            # MainWindow, Sidebar (installed + discover), ToolList
 
 run.py                 # entry point
 run.sh                 # launcher
-setup.py               # py2app config (broken on Py3.13, see below)
-.venv/                 # Python 3.13 + PySide6 6.11.2 + ptyprocess
+TerminalDeck.spec      # PyInstaller spec for the .app bundle
+setup.py               # py2app config (see Known limitations)
 ```
 
 ## Architecture
 
 - **`tools.py`** —
-  - `TOOLS`: 73 tools mirroring `~/Desktop/CLI.md` (installed + detected)
-  - `DISCOVER_TOOLS`: 83 popular CLIs that the user might want (`brew install X` etc.)
+  - `TOOLS`: the tools that are usually installed, and so are detected
+  - `DISCOVER_TOOLS`: popular CLIs the user might want (`brew install X` etc.)
   - `CATEGORIES` / `DISCOVER_CATEGORIES`: section labels
   - Detection runs each `<tool> --version` (or `-v` / `-V`) in a subprocess with 1.5s timeout; bails early if a flag hangs (TUIs)
   - `extract_version()` strips ANSI noise and recovers from "unknown option" / "no such" errors
@@ -109,13 +143,18 @@ Restart the app — detection picks it up automatically.
 
 ## Known limitations
 
-- **`py2app` packaging is broken on Python 3.13** (the `zlib.__file__` issue). Run via `run.sh` until upstream fixes it. Will try **Nuitka** next.
+- **The bundle is 97 MB** — PySide6 and the Python runtime ship inside it. That is the trade for "no Python required".
+- **`py2app` packaging is broken on Python 3.13** (the `zlib.__file__` issue). The shipped bundle is built with **PyInstaller** instead; `setup.py` is kept for reference only.
 - **Tmux-style line buffering** — basic PTY only, no scrollback/search.
 - **Discover counts don't auto-update** when tools are installed (Cmd-R refreshes).
 
 ## Tested on
 
-- macOS 27.0 (your machine)
+- macOS 27.0, Apple Silicon (arm64)
 - Python 3.13.10
 - PySide6 6.11.2
 - ptyprocess 0.7.0
+
+## Licence
+
+MIT — see `LICENSE`.

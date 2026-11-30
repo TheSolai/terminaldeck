@@ -285,11 +285,11 @@ class TerminalPane(QPlainTextEdit):
             "LINES": str(self._rows),
             "LANG": os.environ.get("LANG", "en_US.UTF-8"),
             "LC_ALL": os.environ.get("LC_ALL", "en_US.UTF-8"),
-            "HOME": os.environ.get("HOME", "/Users/amre"),
+            "HOME": os.environ.get("HOME", os.path.expanduser("~")),
             "PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
             "USER": os.environ.get("USER", ""),
             "SHELL": shell,
-            "TERM_PROGRAM_VERSION": "0.1.0",
+            "TERM_PROGRAM_VERSION": "1.0.0",
         }
 
         try:

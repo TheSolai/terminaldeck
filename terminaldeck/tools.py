@@ -160,10 +160,11 @@ TOOLS: list[CLITool] = [
             "Ollama-focused chat/model manager TUI.",
             "local-ai", "Ollama"),
     CLITool("learnage", "Learnage", "learnage",
-            "Local RAG book reader (SmolQuill fork). Lives in its own venv at /Users/amre/Projects/Learnage/.venv/bin/learnage — add that to PATH or use `~/.local/share/uv/python/cpython-3.13.10-macos-aarch64-none/bin/python -m learnage`.",
+            "Local RAG book reader (SmolQuill fork). Usually lives in its own checkout with its own virtualenv.",
             "local-ai", "Local RAG",
             notes=(
-                "PATH fix: export PATH=\"/Users/amre/Projects/Learnage/.venv/bin:$PATH\""
+                "If it is not on your PATH, add the virtualenv's bin directory to it, "
+                "or run it with the interpreter inside that virtualenv."
             ),
             install=None),
     CLITool("quill", "Quill", "quill",
@@ -175,8 +176,8 @@ TOOLS: list[CLITool] = [
             "Small agent + ACP protocol CLI. Requires mcp<2.",
             "local-ai", "Various",
             notes=(
-                "Fixed: pinned mcp 1.9.0 in uv tool venv. "
-                "If regresses: /Users/amre/.local/share/uv/tools/mini-agent/bin/pip install --force-reinstall 'mcp==1.9.0'"
+                "Needs mcp 1.9.x. If it regresses, re-pin mcp<2 inside that tool's "
+                "own virtualenv rather than your system Python."
             )),
     CLITool("nano-pdf", "nano-pdf", "nano-pdf",
             "Minimal PDF tool (uv tool install — actually works, just no version flag).",

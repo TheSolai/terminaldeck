@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import os
+import shlex
+import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from PySide6.QtCore import Qt, QThreadPool, QRunnable, Slot, Signal, QObject, QTimer, QSize, QPoint
 from PySide6.QtGui import (
@@ -20,6 +24,39 @@ from . import tools as T
 from .terminal import TerminalDeckWidget
 from .tabbed import TabbedTerminal
 from .launcher import ExternalLauncher
+
+
+# ─── Helpers ──────────────────────────────────────────────────────────────
+
+# Tools that live in their own checkout, with their own virtualenv, and so
+# need to be started from that checkout rather than from the home directory.
+_VENV_TOOLS = ("learnage",)
+
+
+def tool_working_dir(tool_id: str) -> str | None:
+    """Find a tool's own checkout from the executable on PATH.
+
+    A tool installed in a separate checkout looks like
+    ``<checkout>/.venv/bin/<tool>``, so the checkout is the parent of the
+    ``.venv`` directory. Nothing here is hardcoded to one person's machine.
+    """
+    if tool_id not in _VENV_TOOLS:
+        return None
+    exe = shutil.which(tool_id)
+    if not exe:
+        return None
+    for parent in Path(exe).resolve().parents:
+        if parent.name == ".venv":
+            return str(parent.parent)
+    return None
+
+
+def tool_launch_command(tool_id: str, command: str) -> tuple[str, str | None]:
+    """The shell command and working directory for launching a tool."""
+    cwd = tool_working_dir(tool_id)
+    if cwd:
+        return (f"cd {shlex.quote(cwd)} && source .venv/bin/activate && {command}", cwd)
+    return (command, None)
 
 
 # ─── Background detection worker ───────────────────────────────────────
@@ -220,9 +257,7 @@ class ToolList(QListWidget):
 
         available = bool(self._statuses.get(tool.id, {}).get("available"))
         cmd = tool.command
-        cwd = None
-        if tool.id == "learnage":
-            cwd = "/Users/amre/Projects/Learnage"
+        cwd = tool_working_dir(tool.id)
 
         menu = QMenu(self)
         menu.setStyleSheet("""
@@ -1110,11 +1145,9 @@ class MainWindow(QMainWindow):
         category = tool.category
 
         # Always open a fresh tab so each tool has its own session + category color
-        if tool.id == "learnage":
-            cwd = "/Users/amre/Projects/Learnage"
-            self.terminal.run_in_new_tab(
-                f"cd {cwd} && source .venv/bin/activate && learnage", cwd, category
-            )
+        if tool.id in _VENV_TOOLS:
+            cmd, cwd = tool_launch_command(tool.id, tool.command)
+            self.terminal.run_in_new_tab(cmd, cwd, category)
         elif tool.id == "opencode":
             self.terminal.run_in_new_tab("opencode", None, category)
         elif tool.id == "kilocode":
@@ -1138,9 +1171,8 @@ class MainWindow(QMainWindow):
         # Build the launch command — same customizations as built-in tab
         cmd = tool.command
         cwd = None
-        if tool.id == "learnage":
-            cwd = "/Users/amre/Projects/Learnage"
-            cmd = f"cd {cwd} && source .venv/bin/activate && learnage"
+        if tool.id in _VENV_TOOLS:
+            cmd, cwd = tool_launch_command(tool.id, tool.command)
         elif tool.id == "opencode":
             pass
         elif tool.id == "kilocode":

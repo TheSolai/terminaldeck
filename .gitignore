@@ -50,3 +50,5 @@ tmp/
 .cache/
 # ── Screenshots (dev only, not shipped) ──────────────────────────────
 screenshots/
+frontend/build/
+DerivedData/
