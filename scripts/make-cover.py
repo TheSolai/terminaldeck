@@ -145,7 +145,7 @@ def build(width: int, height: int, hero: Image.Image, square: bool) -> Image.Ima
 
     # ── the facts ──
     y += 20 if not square else 28
-    facts = [("150+ tools", GREEN), ("real PTY", BLUE), ("MIT", DIM), ("macOS", DIM)]
+    facts = [("157 tools", GREEN), ("real PTY", BLUE), ("MIT", DIM), ("macOS", DIM)]
     x = pad
     for text, colour in facts:
         d.text((x, y), text, font=small, fill=colour)
@@ -153,7 +153,7 @@ def build(width: int, height: int, hero: Image.Image, square: bool) -> Image.Ima
 
     # ── the price, bottom right ──
     price = font(MONO, 26 if not square else 30)
-    label = "£5"
+    label = "£9"
     w_lab = d.textlength(label, font=price)
     bx1 = width - pad
     bx0 = int(bx1 - w_lab - 34)
