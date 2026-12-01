@@ -171,7 +171,11 @@ def build(width: int, height: int, hero: Image.Image, square: bool) -> Image.Ima
 
 
 def main() -> int:
-    hero_path = ROOT / "docs" / "04-terminal-output.png"
+    # The freshly captured terminal shot is the better hero: it shows the
+    # tool list and a live terminal together, which is what the app is.
+    hero_path = ROOT / "docs" / "media" / "04-terminal.png"
+    if not hero_path.exists():
+        hero_path = ROOT / "docs" / "04-terminal-output.png"
     if not hero_path.exists():
         print("missing", hero_path)
         return 1

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerminalDeck — every CLI on your machine, in one dashboard</title>
+<meta name="description" content="A native macOS dashboard for the CLI tools on your machine, with a real pseudo-terminal built in. 150+ tools tracked, real PTY, click-to-install, MIT licensed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TerminalDeck — every CLI on your machine, in one dashboard">
+<meta property="og:description" content="A native macOS dashboard for the CLI tools on your machine, with a real pseudo-terminal built in.">
+<meta property="og:image" content="media/01-main.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <span class="mark">TERMINALDECK</span>
+    <nav>
+      <a href="#what">what</a>
+      <a href="#terminal">the terminal</a>
+      <a href="#install">install</a>
+      <a class="btn" href="https://github.com/TheSolai/terminaldeck">GitHub</a>
+      <a class="btn" href="https://amrree.gumroad.com/l/terminaldeck">Get it — £5</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">native macOS · 150+ tools · a real pty inside</p>
+    <h1>Every CLI on your machine,<br>in one dashboard, with a <em>real terminal</em> built in.</h1>
+    <p class="lede">
+      Most people install forty, sixty, a hundred command-line tools and then forget half of
+      them exist. TerminalDeck finds the ones on your machine, shows the version each is at,
+      and runs any of them in a terminal that is part of the window — with <strong>Ctrl-C</strong>,
+      <strong>Ctrl-D</strong>, the arrow keys and ANSI colour all working, because it is a real
+      pseudo-terminal and not a text box.
+    </p>
+    <p class="lede">
+      One 97 MB app bundle. No Python, no virtualenv, no Xcode.
+    </p>
+    <div class="cta">
+      <a class="btn big" href="https://amrree.gumroad.com/l/terminaldeck">Get it — £5</a>
+      <a class="btn ghost big" href="#install">Install it yourself</a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="what">
+  <div class="wrap">
+    <h2>It finds the tools you already have.</h2>
+    <p class="sub">
+      Every tool is detected, given its real version, and grouped by what it is for. The ones
+      you have and the ones you might want are both in the list.
+    </p>
+    <div class="cols">
+      <div class="card">
+        <h3>What it tracks</h3>
+        <ul>
+          <li>150+ tools in the registry, across 16 categories</li>
+          <li>Your real installed versions, read from the tool itself</li>
+          <li>Search, plus an <strong>Available only</strong> toggle</li>
+          <li>Tabs — each tool gets its own session and its own category colour</li>
+          <li>Mac-native shortcuts: <code>⌘T</code>, <code>⌘W</code>, <code>⌘R</code>, <code>⌘F</code>, <code>⌘,</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What you can do with them</h3>
+        <ul>
+          <li>Click to run a tool in the built-in terminal</li>
+          <li>Click to install one you do not have — <code>brew install</code> runs live</li>
+          <li>Right-click to launch a long-running TUI in Terminal.app or Warp</li>
+          <li>Change the font, the columns and the rows in Preferences</li>
+          <li>Nothing leaves the machine — there is no telemetry</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shots" id="screens">
+  <div class="wrap">
+    <h2>The screens.</h2>
+    <p class="sub">
+      These are the real app. The tool list on the left, the live terminal on the right.
+    </p>
+    <img src="media/01-main.png" alt="The full TerminalDeck window — the tool list on the left with each tool's detected version, and a terminal pane on the right">
+    <img src="media/04-terminal.png" alt="TerminalDeck with the built-in terminal running a command and showing its output">
+    <img src="media/03-discover.png" alt="TerminalDeck's Discover section, listing the popular CLIs you can install with one click">
+    <img src="media/02-filter.png" alt="TerminalDeck with the filter box used to narrow the tool list down">
+  </div>
+</section>
+
+<section class="band" id="terminal">
+  <div class="wrap">
+    <h2>It is a real terminal, not a text box.</h2>
+    <p class="sub">
+      The terminal pane is a genuine pseudo-terminal. <code>pty.fork()</code> spawns the tool in
+      a new PTY, a login shell means your <code>PATH</code> and your environment are the ones you
+      expect, and a reader thread pulls the bytes out and parses ANSI colour into real spans.
+    </p>
+    <p class="sub">
+      So the things that break in a fake terminal do not break here: <strong>Ctrl-C
+      interrupts</strong>, <strong>Ctrl-D exits</strong>, the arrow keys and line editing work,
+      and <code>vim</code>, <code>htop</code> and <code>lazygit</code> behave the way they do in
+      Terminal.app — because it is the same machinery.
+    </p>
+    <div class="media">
+      <video class="hero-video" controls playsinline preload="metadata" poster="media/terminaldeck-demo-poster.png">
+        <source src="media/terminaldeck-demo.mp4" type="video/mp4">
+        Your browser cannot play this video.
+        <a href="media/terminaldeck-demo.mp4">Download the MP4 instead.</a>
+      </video>
+      <p class="caption">
+        The real app, running a command in the built-in terminal and rendering its output.
+      </p>
+    </div>
+    <div class="media">
+      <img class="loop" src="media/terminaldeck-demo.gif" alt="An animated loop of TerminalDeck running a command in its built-in terminal" loading="lazy">
+      <p class="caption">
+        The same run as an animated loop, if you would rather not press play.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt numbers" id="numbers">
+  <div class="wrap">
+    <h2>What you get.</h2>
+    <div class="stats">
+      <div class="stat"><span class="n">150+</span><span class="l">tools in the registry</span></div>
+      <div class="stat good"><span class="n">1</span><span class="l">real pseudo-terminal</span></div>
+      <div class="stat"><span class="n">0</span><span class="l">installs of Python needed</span></div>
+      <div class="stat"><span class="n">97<span style="font-size:22px"> MB</span></span><span class="l">the whole bundle</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap narrow">
+    <h2>Get it.</h2>
+    <p class="sub">
+      The built app is <strong>£5</strong>, one download, and it installs itself wherever you
+      want it.
+    </p>
+    <div class="cta">
+      <a class="btn big" href="https://amrree.gumroad.com/l/terminaldeck">Get it on Gumroad — £5</a>
+      <a class="btn ghost big" href="https://github.com/TheSolai/terminaldeck/releases/tag/v1.0.0">Source archive</a>
+    </div>
+    <p class="note">
+      <strong>The source is MIT and it is public anyway.</strong> It is on GitHub and it stays
+      there, so you can read it, change it and ship it yourself. Paying £5 buys the built app,
+      an install that puts it where you want it, and an email address when it breaks. It does
+      not buy access to the code.
+    </p>
+    <p class="note">
+      <strong>Requirements:</strong> macOS 13 or later on Apple Silicon. Nothing else — the
+      bundle carries PySide6 and the Python runtime with it. Homebrew is optional, and only
+      needed for the click-to-install path.
+    </p>
+    <p class="note">
+      <strong>One thing worth saying plainly:</strong> TerminalDeck runs the tools on your
+      machine, on purpose, with your permissions — that is what a terminal is for. It reads
+      versions from their own output and nothing else. It does not phone home, and it does not
+      send anything anywhere.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>TerminalDeck</strong> — MIT licensed, © 2026 Annemarie Lee.
+    <div class="small">
+      <a href="https://github.com/TheSolai/terminaldeck">Source on GitHub</a> ·
+      <a href="https://amrree.gumroad.com/l/terminaldeck">Buy the built app — £5</a> ·
+      <a href="https://thesolai.github.io/store/terminaldeck/">Store page</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
