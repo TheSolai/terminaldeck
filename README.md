@@ -25,9 +25,11 @@ no Xcode required.
 
 ## Get it
 
-**£5** — the built app, in one download:
+**£9** — the built app, in one download:
 
 **[amrree.gumroad.com/l/terminaldeck](https://amrree.gumroad.com/l/terminaldeck)**
+
+[Store page](https://thesolai.github.io/store/terminaldeck/) · [See it running](https://thesolai.github.io/terminaldeck/)
 
 ```bash
 unzip TerminalDeck-1.0.0-macos-arm64.zip
@@ -37,7 +39,7 @@ open TerminalDeck.app
 No Python, no PySide6, no virtualenv — the bundle is self-contained.
 
 The source is **MIT licensed and free on GitHub**, and the release carries it.
-£5 buys the built app, an install that puts it where you want it, and an email
+£9 buys the built app, an install that puts it where you want it, and an email
 address when it breaks — not access to the code. If you would rather build it
 yourself, the next section is how.
 
